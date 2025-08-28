@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPAT Game: Segurança em Ação!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Tela Inicial -->
+        <div id="start-screen" class="screen active">
+            <div class="title-container">
+                <h1>SIPAT GAME</h1>
+                <h2>Segurança em Ação!</h2>
+                <p>Aprenda sobre segurança no trabalho de forma divertida</p>
+            </div>
+            <div class="player-input">
+                <input type="text" id="player-name" placeholder="Digite seu nome" maxlength="20" class="name-input">
+            </div>
+            <div class="menu-buttons">
+                <button id="start-btn" class="btn btn-primary">Iniciar Jogo</button>
+                <button id="instructions-btn" class="btn btn-secondary">Instruções</button>
+            </div>
+        </div>
+
+        <!-- Tela de Instruções -->
+        <div id="instructions-screen" class="screen">
+            <div class="content-container">
+                <h2>Como Jogar</h2>
+                <div class="instructions">
+                    <p><strong>Objetivo:</strong> Identifique riscos de segurança e responda perguntas sobre prevenção de acidentes.</p>
+                    <p><strong>Como jogar:</strong></p>
+                    <ul>
+                        <li>Clique nos objetos que representam riscos de segurança</li>
+                        <li>Responda às perguntas sobre segurança do trabalho</li>
+                        <li>Ganhe pontos por cada resposta correta</li>
+                        <li>Complete todos os cenários para finalizar o jogo</li>
+                    </ul>
+                    <p><strong>Dica:</strong> Procure por EPIs ausentes, situações perigosas e práticas inadequadas!</p>
+                </div>
+                <button id="back-to-menu-btn" class="btn btn-primary">Voltar ao Menu</button>
+            </div>
+        </div>
+
+        <!-- Tela de Seleção de Cenário -->
+        <div id="scenario-selection-screen" class="screen">
+            <div class="content-container">
+                <h2>Escolha um Cenário</h2>
+                <div class="scenario-buttons">
+                    <button id="office-scenario-btn" class="btn btn-scenario">
+                        <div class="scenario-icon">🏢</div>
+                        <div class="scenario-text">
+                            <h3>Escritório</h3>
+                            <p>Identifique riscos ergonômicos e de segurança</p>
+                        </div>
+                    </button>
+                    <button id="factory-scenario-btn" class="btn btn-scenario">
+                        <div class="scenario-icon">🏭</div>
+                        <div class="scenario-text">
+                            <h3>Fábrica</h3>
+                            <p>Encontre riscos industriais e EPIs ausentes</p>
+                        </div>
+                    </button>
+                </div>
+                <button id="back-to-menu-btn3" class="btn btn-secondary">Voltar ao Menu</button>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score-container">
+                    <span>Pontuação: <span id="score">0</span></span>
+                </div>
+                <div class="progress-container">
+                    <span>Riscos encontrados: <span id="risks-found">0</span>/<span id="total-risks">5</span></span>
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <div id="scenario-container">
+                    <img id="scenario-image" src="" alt="Cenário do jogo">
+                    <!-- Pontos clicáveis serão adicionados dinamicamente -->
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button id="hint-btn" class="btn btn-hint">💡 Dica</button>
+                <button id="quit-game-btn" class="btn btn-secondary">Sair do Jogo</button>
+            </div>
+        </div>
+
+        <!-- Modal de Pergunta -->
+        <div id="question-modal" class="modal">
+            <div class="modal-content">
+                <h3 id="question-title">Pergunta sobre Segurança</h3>
+                <p id="question-text"></p>
+                <div id="question-options" class="question-options">
+                    <!-- Opções serão adicionadas dinamicamente -->
+                </div>
+                <div id="question-feedback" class="question-feedback hidden">
+                    <p id="feedback-text"></p>
+                    <button id="continue-btn" class="btn btn-primary">Continuar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Resultado -->
+        <div id="result-screen" class="screen">
+            <div class="content-container">
+                <h2>Parabéns!</h2>
+                <div class="result-content">
+                    <div class="final-score">
+                        <h3>Pontuação Final: <span id="final-score">0</span></h3>
+                    </div>
+                    <div class="performance">
+                        <p id="performance-text"></p>
+                    </div>
+                    <div class="safety-tip">
+                        <h4>💡 Dica de Segurança:</h4>
+                        <p id="safety-tip-text"></p>
+                    </div>
+                </div>
+                <div class="result-buttons">
+                    <button id="play-again-btn" class="btn btn-primary">Jogar Novamente</button>
+                    <button id="back-to-menu-btn3" class="btn btn-secondary">Menu Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
